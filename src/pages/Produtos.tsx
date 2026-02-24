@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { api } from "../services/api";
-import type { Produto } from "../types/Produto";
+import type { Produto } from "../interfaces/Produto";
 
 export function Produtos() {
   const [produtos, setProdutos] = useState<Produto[]>([]);
@@ -10,7 +10,7 @@ export function Produtos() {
   const [filtro, setFiltro] = useState("");
 
   async function listar() {
-    const response = await api.get<Produto[]>("/produtos");
+    const response = await api.get<Produto[]>("/produto");
     setProdutos(response.data);
   }
 
@@ -21,13 +21,13 @@ export function Produtos() {
     }
 
     const response = await api.get<Produto[]>(
-      `/produtos?descricao=${filtro}`
+      `/produto?descricao=${filtro}`
     );
     setProdutos(response.data);
   }
 
   async function salvar() {
-    await api.post("/produtos", {
+    await api.post("/produto", {
       descricao,
       valor,
       quantidadeEstoque,

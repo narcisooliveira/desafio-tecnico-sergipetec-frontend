@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { api } from "../services/api";
-import type { Cliente } from "../types/Cliente";
-import type { Produto } from "../types/Produto";
+import type { Cliente } from "../interfaces/Cliente";
+import type { Produto } from "../interfaces/Produto";
 
 interface ItemPedido {
   produtoId: number;
@@ -28,12 +28,12 @@ export function Pedidos() {
   }, []);
 
   async function carregarClientes() {
-    const response = await api.get<Cliente[]>("/clientes");
+    const response = await api.get<Cliente[]>("/cliente");
     setClientes(response.data);
   }
 
   async function carregarProdutos() {
-    const response = await api.get<Produto[]>("/produtos");
+    const response = await api.get<Produto[]>("/produto");
     setProdutos(response.data);
   }
 
@@ -70,7 +70,7 @@ export function Pedidos() {
       return;
     }
 
-    await api.post("/pedidos", {
+    await api.post("/pedido", {
       clienteId,
       itens: itens.map(i => ({
         produtoId: i.produtoId,

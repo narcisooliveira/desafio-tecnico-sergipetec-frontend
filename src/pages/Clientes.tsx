@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { api } from "../services/api";
-import type { Cliente } from "../types/Cliente";
+import type { Cliente } from "../interfaces/Cliente";
 
 export function Clientes() {
   const [clientes, setClientes] = useState<Cliente[]>([]);
@@ -8,12 +8,12 @@ export function Clientes() {
   const [email, setEmail] = useState("");
 
   async function listar() {
-    const response = await api.get<Cliente[]>("/clientes");
+    const response = await api.get<Cliente[]>("/cliente");
     setClientes(response.data);
   }
 
   async function salvar() {
-    await api.post("/clientes", { nome, email });
+    await api.post("/cliente", { nome, email });
     setNome("");
     setEmail("");
     listar();
