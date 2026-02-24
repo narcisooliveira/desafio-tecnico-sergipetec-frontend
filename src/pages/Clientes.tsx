@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { api } from "../services/api";
 import type { Cliente } from "../interfaces/Cliente";
+import formatarData from "../Shared/DateFormat";
 
 export function Clientes() {
   const [clientes, setClientes] = useState<Cliente[]>([]);
@@ -55,7 +56,7 @@ export function Clientes() {
         placeholder="Buscar cliente por nome..."
         value={busca}
         onChange={(e) => setBusca(e.target.value)}
-        style={{ marginTop: "20px" }}
+        style={{ marginTop: "20px", marginLeft: 100, width: "200px" }}
       />
 
       {/* Lista */}
@@ -64,6 +65,7 @@ export function Clientes() {
           <li key={c.id}>
             <span className="cliente-nome">{c.nome}</span>
             <span className="cliente-email">{c.email}</span>
+            <span className="cliente-data-cadastro">Criado em: {c.dataCadastro ? formatarData(c.dataCadastro) : "Data indisponível"}</span>
           </li>
         ))}
       </ul>
