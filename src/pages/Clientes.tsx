@@ -6,6 +6,7 @@ export function Clientes() {
   const [clientes, setClientes] = useState<Cliente[]>([]);
   const [nome, setNome] = useState("");
   const [email, setEmail] = useState("");
+  const [busca, setBusca] = useState("");
 
   async function listar() {
     const response = await api.get<Cliente[]>("/cliente");
@@ -13,6 +14,8 @@ export function Clientes() {
   }
 
   async function salvar() {
+    if (!nome || !email) return;
+
     await api.post("/cliente", { nome, email });
     setNome("");
     setEmail("");
@@ -22,6 +25,10 @@ export function Clientes() {
   useEffect(() => {
     listar();
   }, []);
+
+  const clientesFiltrados = clientes.filter((c) =>
+    c.nome.toLowerCase().includes(busca.toLowerCase())
+  );
 
   return (
     <div className="container">
@@ -43,8 +50,17 @@ export function Clientes() {
 
       <button onClick={salvar}>Salvar</button>
 
+      {/* Campo de busca */}
+      <input
+        placeholder="Buscar cliente por nome..."
+        value={busca}
+        onChange={(e) => setBusca(e.target.value)}
+        style={{ marginTop: "20px" }}
+      />
+
+      {/* Lista */}
       <ul className="list">
-        {clientes.map((c) => (
+        {clientesFiltrados.map((c) => (
           <li key={c.id}>
             <span className="cliente-nome">{c.nome}</span>
             <span className="cliente-email">{c.email}</span>
