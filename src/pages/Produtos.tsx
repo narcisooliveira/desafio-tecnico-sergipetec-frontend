@@ -45,8 +45,10 @@ export function Produtos() {
   }, []);
 
   return (
-    <div>
-      <h2>Produtos</h2>
+    <div className="container">
+      <div className="page-header">
+        <h1>Produtos</h1>
+      </div>
 
       <h3>Cadastrar Produto</h3>
 

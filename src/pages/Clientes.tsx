@@ -24,8 +24,10 @@ export function Clientes() {
   }, []);
 
   return (
-    <div>
-      <h2>Clientes</h2>
+    <div className="container">
+      <div className="page-header">
+        <h1>Clientes</h1>
+      </div>
 
       <input
         placeholder="Nome"
@@ -41,10 +43,11 @@ export function Clientes() {
 
       <button onClick={salvar}>Salvar</button>
 
-      <ul>
+      <ul className="list">
         {clientes.map((c) => (
           <li key={c.id}>
-            {c.nome} - {c.email}
+            <span className="cliente-nome">{c.nome}</span>
+            <span className="cliente-email">{c.email}</span>
           </li>
         ))}
       </ul>

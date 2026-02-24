@@ -85,10 +85,16 @@ export function Pedidos() {
   }
 
   return (
-    <div>
-      <h2>Criar Pedido</h2>
+    <div className="container">
+      <div className="page-header">
+        <h1>Criar Pedidos</h1>
+      </div>
 
       {/* Cliente */}
+      <div style={{ display: "flex", gap: "20px", alignItems: "flex-end", marginBottom: "20px" }}>
+      
+      <div className="form-group" style={{ flex: 1 }}>
+      <label>Cliente</label>
       <select
         value={clienteId ?? ""}
         onChange={(e) => setClienteId(Number(e.target.value))}
@@ -100,39 +106,44 @@ export function Pedidos() {
           </option>
         ))}
       </select>
+      </div>
 
-      <hr />
+      <div className="form-group" style={{ flex: 2 }}>
+        <label>Produto</label>
+        <select
+          value={produtoSelecionado ?? ""}
+          onChange={(e) => setProdutoSelecionado(Number(e.target.value))}
+        >
+          <option value="">Selecione um produto</option>
+          {produtos.map((p) => (
+            <option key={p.id} value={p.id}>
+              {p.descricao} - R$ {p.valor.toFixed(2)}
+            </option>
+          ))}
+        </select>
+      </div>
 
-      <h3>Adicionar Produto</h3>
+      <div className="form-group" style={{ flex: 1 }}>
+        <label>Quantidade</label>
+        <input
+          type="number"
+          min="1"
+          value={quantidade}
+          onChange={(e) => setQuantidade(Number(e.target.value))}
+        />
+      </div>
 
-      <select
-        value={produtoSelecionado ?? ""}
-        onChange={(e) => setProdutoSelecionado(Number(e.target.value))}
-      >
-        <option value="">Selecione um produto</option>
-        {produtos.map(p => (
-          <option key={p.id} value={p.id}>
-            {p.descricao} - R$ {p.valor}
-          </option>
-        ))}
-      </select>
-
-      <input
-        type="number"
-        min="1"
-        placeholder="Quantidade"
-        value={quantidade}
-        onChange={(e) => setQuantidade(Number(e.target.value))}
-      />
-
-      <input
-        type="number"
-        min="0"
-        placeholder="Desconto"
-        value={desconto}
-        onChange={(e) => setDesconto(Number(e.target.value))}
-      />
-
+      <div className="form-group" style={{ flex: 1 }}>
+        <label>Desconto (R$)</label>
+        <input
+          type="number"
+          min="0"
+          value={desconto}
+          onChange={(e) => setDesconto(Number(e.target.value))}
+        />
+      </div>
+      </div>
+      
       <button onClick={adicionarItem}>Adicionar</button>
 
       <hr />
